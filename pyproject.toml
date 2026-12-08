@@ -1,0 +1,21 @@
+[project]
+name = "ha-matter-switch-events"
+version = "0.1.0"
+description = "Tests for the matter_switch_events Home Assistant custom component"
+requires-python = ">=3.14.2,<3.15"
+dependencies = [
+    # 0.13.375 pins homeassistant==2026.10.4.
+    "pytest-homeassistant-custom-component==0.13.375",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider -rA"
+log_level = "WARNING"
+timeout = 300
